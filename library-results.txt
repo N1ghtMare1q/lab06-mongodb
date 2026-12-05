@@ -1,0 +1,218 @@
+
+=== Initial collection counts ===
+{
+  books: 10,
+  authors: 10,
+  users: 10
+}
+
+=== CRUD results ===
+{
+  insertedOne: true,
+  insertedMany: 2,
+  found: 3,
+  modified: 1,
+  deletedOne: 1,
+  deletedMany: 2
+}
+
+=== Book indexes ===
+[
+  {
+    name: '_id_',
+    key: {
+      _id: 1
+    },
+    unique: true
+  },
+  {
+    name: 'year_asc',
+    key: {
+      publicationYear: 1
+    },
+    unique: false
+  },
+  {
+    name: 'genres_multikey',
+    key: {
+      genres: 1
+    },
+    unique: false
+  },
+  {
+    name: 'isbn_unique',
+    key: {
+      isbn: 1
+    },
+    unique: true
+  },
+  {
+    name: 'category_available_year',
+    key: {
+      category: 1,
+      available: 1,
+      publicationYear: -1
+    },
+    unique: false
+  },
+  {
+    name: 'title_description_text',
+    key: {
+      _fts: 'text',
+      _ftsx: 1
+    },
+    unique: false
+  }
+]
+
+=== Complex query ===
+[
+  {
+    title: 'Кобзар',
+    publicationYear: 1840
+  },
+  {
+    title: 'Маруся Чурай',
+    publicationYear: 1979
+  },
+  {
+    title: 'Тигролови',
+    publicationYear: 1944
+  },
+  {
+    title: 'Тореадори з Васюківки',
+    publicationYear: 1964
+  }
+]
+
+=== Books by category and average page count ===
+[
+  {
+    books: 5,
+    category: 'Проза',
+    averagePages: 243.2
+  },
+  {
+    books: 3,
+    category: 'Поезія',
+    averagePages: 239.33
+  },
+  {
+    books: 1,
+    category: 'Дитяча література',
+    averagePages: 352
+  },
+  {
+    books: 1,
+    category: 'Драматургія',
+    averagePages: 160
+  }
+]
+
+=== Books joined to authors ===
+[
+  {
+    title: 'Енеїда',
+    publicationYear: 1798,
+    category: 'Поезія',
+    authorName: 'Іван Котляревський'
+  },
+  {
+    title: 'Захар Беркут',
+    publicationYear: 1883,
+    category: 'Проза',
+    authorName: 'Іван Франко'
+  },
+  {
+    title: 'Земля',
+    publicationYear: 1902,
+    category: 'Проза',
+    authorName: 'Ольга Кобилянська'
+  },
+  {
+    title: 'Кобзар',
+    publicationYear: 1840,
+    category: 'Поезія',
+    authorName: 'Тарас Шевченко'
+  },
+  {
+    title: 'Лісова пісня',
+    publicationYear: 1911,
+    category: 'Драматургія',
+    authorName: 'Леся Українка'
+  },
+  {
+    title: 'Маруся Чурай',
+    publicationYear: 1979,
+    category: 'Поезія',
+    authorName: 'Ліна Костенко'
+  },
+  {
+    title: 'Місто',
+    publicationYear: 1928,
+    category: 'Проза',
+    authorName: 'Валер’ян Підмогильний'
+  },
+  {
+    title: 'Тигролови',
+    publicationYear: 1944,
+    category: 'Проза',
+    authorName: 'Іван Багряний'
+  },
+  {
+    title: 'Тореадори з Васюківки',
+    publicationYear: 1964,
+    category: 'Дитяча література',
+    authorName: 'Всеволод Нестайко'
+  },
+  {
+    title: 'Тіні забутих предків',
+    publicationYear: 1911,
+    category: 'Проза',
+    authorName: 'Михайло Коцюбинський'
+  }
+]
+
+=== Text search for Карпати ===
+[
+  {
+    title: 'Захар Беркут',
+    score: 0.6
+  },
+  {
+    title: 'Тіні забутих предків',
+    score: 0.6
+  }
+]
+
+=== Available catalog view ===
+{
+  count: 9,
+  sample: [
+    {
+      title: 'Енеїда',
+      publicationYear: 1798,
+      category: 'Поезія',
+      authorName: 'Іван Котляревський'
+    },
+    {
+      title: 'Захар Беркут',
+      publicationYear: 1883,
+      category: 'Проза',
+      authorName: 'Іван Франко'
+    },
+    {
+      title: 'Кобзар',
+      publicationYear: 1840,
+      category: 'Поезія',
+      authorName: 'Тарас Шевченко'
+    }
+  ]
+}
+
+=== Final collection counts ===
+{
+  books: 10,
+  authors: 10,
+  users: 10
+}

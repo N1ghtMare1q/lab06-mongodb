@@ -1,0 +1,77 @@
+Benchmark document count: 50000
+
+=== Year equality ===
+{
+  mode: 'without index',
+  stages: [
+    'COLLSCAN'
+  ],
+  matched: 25,
+  documents: 50000,
+  keys: 0,
+  medianMilliseconds: 21,
+  allMilliseconds: [
+    17,
+    18,
+    21,
+    26,
+    26
+  ]
+}
+{
+  mode: 'with index',
+  stages: [
+    'FETCH',
+    'IXSCAN year_asc'
+  ],
+  matched: 25,
+  documents: 25,
+  keys: 25,
+  medianMilliseconds: 0,
+  allMilliseconds: [
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}
+
+=== Available books by category and newest first ===
+{
+  mode: 'without index',
+  stages: [
+    'SORT',
+    'COLLSCAN'
+  ],
+  matched: 20,
+  documents: 50000,
+  keys: 0,
+  medianMilliseconds: 28,
+  allMilliseconds: [
+    24,
+    24,
+    28,
+    30,
+    31
+  ]
+}
+{
+  mode: 'with index',
+  stages: [
+    'LIMIT',
+    'FETCH',
+    'IXSCAN category_available_year'
+  ],
+  matched: 20,
+  documents: 20,
+  keys: 20,
+  medianMilliseconds: 0,
+  allMilliseconds: [
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}
